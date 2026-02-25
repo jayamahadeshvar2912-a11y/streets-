@@ -1,0 +1,147 @@
+:root {
+  color-scheme: dark;
+  --bg: #06080f;
+  --panel: rgba(12, 18, 30, 0.85);
+  --line: #22d3ee;
+  --accent: #a855f7;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #172554, transparent 45%),
+    radial-gradient(circle at 80% 0, #4c1d95, transparent 35%), var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.layout {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hud,
+.game-shell {
+  background: var(--panel);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 22px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.4);
+}
+
+.hud {
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2vw, 2rem);
+}
+
+.tagline {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stats article {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 10px;
+}
+
+.stats h2 {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stats p {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.controls {
+  margin: 18px 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+kbd {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.35rem;
+  margin: 0 0.1rem;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--line), var(--accent));
+  color: #020617;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.message {
+  min-height: 2em;
+  margin: 14px 0 0;
+  color: #facc15;
+}
+
+.game-shell {
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  width: min(480px, 100%);
+  aspect-ratio: 48 / 76;
+  border-radius: 16px;
+  border: 2px solid rgba(148, 163, 184, 0.3);
+  background: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hud {
+    order: 2;
+  }
+}
