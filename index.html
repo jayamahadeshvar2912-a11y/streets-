@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Sprint: Apex Drive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud">
+      <div class="hud-item"><span>Score</span><strong id="score">0</strong></div>
+      <div class="hud-item"><span>Best</span><strong id="best">0</strong></div>
+      <div class="hud-item"><span>Speed</span><strong id="speed">0</strong><small>km/h</small></div>
+      <div class="hud-item"><span>Combo</span><strong id="combo">x1</strong></div>
+    </header>
+
+    <main class="play-area">
+      <canvas id="game" width="420" height="760" aria-label="Car racing game"></canvas>
+      <div class="overlay" id="startOverlay">
+        <h1>Street Sprint: Apex Drive</h1>
+        <p>Dodge traffic, collect boosts, and chase a massive score.</p>
+        <ul>
+          <li>← / A: Move left</li>
+          <li>→ / D: Move right</li>
+          <li>↑ / W: Nitro boost</li>
+          <li>Space: Pause</li>
+        </ul>
+        <button id="startBtn">Start Engine</button>
+      </div>
+      <div class="overlay hidden" id="gameOverOverlay">
+        <h2>Crash!</h2>
+        <p id="finalScore"></p>
+        <button id="restartBtn">Race Again</button>
+      </div>
+      <div class="paused hidden" id="paused">Paused</div>
+    </main>
+
+    <footer class="tips">Tip: Near misses build combo multipliers for huge points.</footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
